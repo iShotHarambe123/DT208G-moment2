@@ -1,0 +1,537 @@
+/* Grundläggande stilar för hela sidan */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.5;
+    color: #1d1d1f;
+    background: #f5f5f7;
+    min-height: 100vh;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Sidhuvud */
+.header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.header h1 {
+    color: #1d1d1f;
+    font-size: 48px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+.stats span {
+    color: #86868b;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+/* Huvudinnehåll */
+.main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    align-items: start;
+}
+
+/* Lägg till todo-sektion */
+.add-todo-section {
+    background: white;
+    padding: 32px;
+    border-radius: 12px;
+    border: 1px solid #d2d2d7;
+    height: fit-content;
+    position: sticky;
+    top: 40px;
+}
+
+.add-todo-section h2 {
+    color: #1d1d1f;
+    margin-bottom: 24px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.todo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 500;
+    color: #1d1d1f;
+    font-size: 15px;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px 16px;
+    border: 1px solid #d2d2d7;
+    border-radius: 8px;
+    font-size: 17px;
+    font-family: inherit;
+    background: white;
+    transition: all 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #007aff;
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Knappar */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+}
+
+.btn-primary {
+    background: #007aff;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #0056cc;
+}
+
+.btn-secondary {
+    background: #8e8e93;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #6d6d70;
+}
+
+.btn-complete {
+    background: #34c759;
+    color: white;
+}
+
+.btn-complete:hover {
+    background: #28a745;
+}
+
+.btn-incomplete {
+    background: #ff9500;
+    color: white;
+}
+
+.btn-incomplete:hover {
+    background: #e6850e;
+}
+
+.btn-edit {
+    background: #007aff;
+    color: white;
+}
+
+.btn-edit:hover {
+    background: #0056cc;
+}
+
+.btn-edit:disabled {
+    background: #c7c7cc;
+    color: #8e8e93;
+    cursor: not-allowed;
+}
+
+.btn-delete {
+    background: #ff3b30;
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #d70015;
+}
+
+.btn-danger {
+    background: #ff3b30;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #d70015;
+}
+
+/* Felmeddelanden */
+.error-message {
+    background: #ffebee;
+    color: #ff3b30;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid #ffcdd2;
+    margin-top: 16px;
+    font-size: 15px;
+}
+
+/* Todo-lista sektion */
+.todos-section {
+    background: white;
+    padding: 32px;
+    border-radius: 12px;
+    border: 1px solid #d2d2d7;
+}
+
+.todos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.todos-header h2 {
+    color: #1d1d1f;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.todos-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.todos-controls label {
+    font-weight: 500;
+    color: #1d1d1f;
+    font-size: 15px;
+}
+
+.todos-controls select {
+    padding: 8px 12px;
+    border: 1px solid #d2d2d7;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    background: white;
+}
+
+/* Enskilda todos */
+.todos-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: #f2f2f7;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.no-todos {
+    text-align: center;
+    color: #86868b;
+    padding: 60px 32px;
+    font-size: 17px;
+    background: white;
+}
+
+.todo-item {
+    background: white;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    transition: background-color 0.2s ease;
+    position: relative;
+}
+
+.todo-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: transparent;
+}
+
+.todo-item.priority-1::before {
+    background: #ff3b30;
+}
+
+.todo-item.priority-2::before {
+    background: #ff9500;
+}
+
+.todo-item.priority-3::before {
+    background: #34c759;
+}
+
+.todo-item:hover {
+    background: #f9f9f9;
+}
+
+.todo-item.completed {
+    opacity: 0.6;
+}
+
+.todo-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.todo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.todo-task {
+    font-size: 17px;
+    font-weight: 500;
+    color: #1d1d1f;
+    flex: 1;
+    word-break: break-word;
+    line-height: 1.4;
+}
+
+.todo-task.completed-task {
+    text-decoration: line-through;
+    color: #86868b;
+}
+
+.todo-priority {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.todo-priority.priority-1 {
+    background: #ffebee;
+    color: #ff3b30;
+}
+
+.todo-priority.priority-2 {
+    background: #fff3e0;
+    color: #ff9500;
+}
+
+.todo-priority.priority-3 {
+    background: #e8f5e8;
+    color: #34c759;
+}
+
+.todo-dates {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.todo-dates small {
+    color: #86868b;
+    font-size: 13px;
+}
+
+.todo-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.todo-actions .btn {
+    padding: 8px 16px;
+    font-size: 13px;
+    white-space: nowrap;
+    min-height: 32px;
+}
+
+
+
+/* Responsiv design för olika skärmstorlekar */
+@media (max-width: 1024px) {
+    .main {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .add-todo-section {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    .header {
+        margin-bottom: 40px;
+    }
+
+    .header h1 {
+        font-size: 36px;
+    }
+
+    .stats {
+        gap: 24px;
+    }
+
+    .add-todo-section,
+    .todos-section {
+        padding: 24px;
+    }
+
+    .todos-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .todos-controls {
+        justify-content: space-between;
+    }
+
+    .todo-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .todo-actions {
+        justify-content: flex-end;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 16px;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .stats {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .add-todo-section,
+    .todos-section {
+        padding: 20px;
+    }
+
+    .todo-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .todo-actions {
+        flex-direction: column;
+    }
+
+    .todos-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+}
+
+/* Animationer */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.todo-item {
+    animation: slideIn 0.2s ease-out;
+}
+
+/* Tillgänglighet */
+.btn:focus,
+input:focus,
+select:focus {
+    outline: 2px solid #007aff;
+    outline-offset: 2px;
+}
+
+/* skärmläsare */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

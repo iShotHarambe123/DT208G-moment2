@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App - Att Göra Lista</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Uppgifter</h1>
+            <div id="stats" class="stats"></div>
+        </header>
+
+        <main class="main">
+            <section class="add-todo-section">
+                <h2>Lägg till ny uppgift</h2>
+                <form id="todo-form" class="todo-form">
+                    <div class="form-group">
+                        <label for="task-input">Uppgift:</label>
+                        <input type="text" id="task-input" placeholder="Skriv din uppgift här..." required
+                            maxlength="200">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="priority-select">Prioritet:</label>
+                        <select id="priority-select" required>
+                            <option value="1">Hög</option>
+                            <option value="2" selected>Medium</option>
+                            <option value="3">Låg</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="submit-btn" class="btn btn-primary">
+                            Lägg till uppgift
+                        </button>
+                        <button type="button" id="cancel-btn" class="btn btn-secondary" style="display: none;"
+                            onclick="todoApp.cancelEdit()">
+                            Avbryt
+                        </button>
+                    </div>
+                </form>
+
+                <div id="error-message" class="error-message" style="display: none;"></div>
+            </section>
+
+            <section class="todos-section">
+                <div class="todos-header">
+                    <h2>Mina uppgifter</h2>
+                    <div class="todos-controls">
+                        <label for="sort-select">Sortera efter:</label>
+                        <select id="sort-select">
+                            <option value="date">Datum (nyast först)</option>
+                            <option value="priority">Prioritet</option>
+                        </select>
+                        <button id="clear-all-btn" class="btn btn-danger">
+                            Rensa alla
+                        </button>
+                    </div>
+                </div>
+
+                <div id="todos-list" class="todos-list">
+                    <!-- Todos kommer att renderas här -->
+                </div>
+            </section>
+        </main>
+
+
+    </div>
+
+    <script type="module" src="dist/main.js"></script>
+</body>
+
+</html>
